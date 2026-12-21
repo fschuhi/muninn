@@ -1,0 +1,40 @@
+# (This file is the basis of the `filesdump.txt` in which it is included, i.e. the document you are reading right now.
+# The files in this manifest are the relevant files for understanding how the project hangs together.
+# Files which are commented out exist but are not included in the `filesdump.txt`.)
+
+### --- Context & Meta ---
+# ⚠️ NON-NEGOTIABLE collaboration rules - READ FIRST
+CRITICAL_RULES.md
+
+LLM_INSTRUCTIONS.md
+manifest.lst
+tmp/project_tree.txt
+
+# standard project documentation
+README.md
+GOALS.md
+TODO.md
+HISTORY.md
+
+### --- Documentation ---
+#images/odin.jpg
+
+### --- Build & Python Configuration ---
+Makefile
+requirements.txt
+pyproject.toml
+#.gitignore
+#.gitattributes
+
+### --- Tools configuration ---
+#.env
+jobs.toml
+
+### --- Shared foundation ---
+
+### --- Tests ---
+
+### --- DevOps tools ---
+#tools/concat_files.py
+
+### --- Output (generated), not tracked in git ---
