@@ -44,7 +44,7 @@ python -m muninn run kamera
 
 These are the boundaries the code relies on.
 
-- **`jobs.toml`:** one table per job, `[jobs.<name>]`. Fields: `url` (required), `duration_seconds` (required), `selector` (optional, CSS selector of the element to capture instead of the whole page).
+- **`jobs.toml`:** one table per job, `[jobs.<name>]`. Fields: `url` (required), `duration_seconds` (required), `viewport_width` and `viewport_height` (required, size of the visible page area in pixels), `selector` (planned, optional, CSS selector of the element to capture instead of the whole page).
 - **No passwords in `jobs.toml`.** Jobs that need a login will read their credentials from `.env` (gitignored).
 - **Outputs** go to `output/<job>/` and are not committed (`output/` is gitignored).
 
