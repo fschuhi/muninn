@@ -25,6 +25,7 @@
 
 - Screenshots at an interval during a run; timelapse built from the screenshots. _Needs investigation_ (which tool assembles the timelapse)
 - Playwright `channel="msedge"` for pages whose player needs H.264 or AAC (the Chromium bundled with Playwright has neither).
+- Widevine L3 (DRM): needs a branded channel and `--disable-component-update` removed from the default args. Untested.
 
 ### Jobs
 
