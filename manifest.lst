@@ -30,7 +30,8 @@ pyproject.toml
 #.env
 jobs.toml
 
-### --- Shared foundation ---
+### --- src ---
+#src/muninn/__init__.py
 
 ### --- Tests ---
 
