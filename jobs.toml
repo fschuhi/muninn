@@ -3,6 +3,5 @@
 # One table per job: [jobs.<name>].
 
 [jobs.kamera]
-url = "http://192.168.178.220/control/userimage.html"
+url = "http://192.168.178.220/control/faststream.jpg?stream=full&fps=16"
 duration_seconds = 60
-# selector = "img"  # TBD: only the camera image instead of the whole page, once we know the page structure
