@@ -7,10 +7,12 @@ dist/
 build/
 .pytest_cache/
 
-# Makefile artifacts, raw photos, Excel tempfiles
+# Makefile artifacts
 tmp/
-~$*
 bak/
+
+# Recordings
+output/
 
 # macOS
 .DS_Store

@@ -1,9 +1,0 @@
-# muninn -- what the Docker image of server.py on the NAS installs (see Dockerfile)
-# NOTE: We don't know yet if muninn has components running on the NAS
-#
-# Only the libraries of server.py itself, pinned to the versions on the Mac, where the
-# tests run: an image built later on the NAS then runs what the tests ran with.
-# When requirements.txt brings newer versions to the Mac, raise these to match.
-
-fastapi==0.165.0
-uvicorn==0.55.0

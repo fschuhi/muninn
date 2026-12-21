@@ -1,4 +1,4 @@
-# haddolib -- .gitattributes
+# muninn -- .gitattributes
 #
 # This repo lives on macOS; the Windows VM reaches the SAME working tree through
 # the Y: share (one .git, one set of checked-out files). To stop Windows git from
@@ -24,10 +24,6 @@
 Makefile        text eol=lf
 
 # --- Binary: never convert line endings, never attempt a line diff ---
-*.xlsm          binary
-*.xlsx          binary
-*.xls           binary
-*.frx           binary
 *.png           binary
 *.jpg           binary
 *.jpeg          binary
