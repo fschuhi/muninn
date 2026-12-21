@@ -22,8 +22,6 @@ output/
 
 # Environment / secrets
 .env
-*.toml
-!pyproject.toml
 
 # LLM collaboration files, managed by stencil
 CRITICAL_RULES.md
