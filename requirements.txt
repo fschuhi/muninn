@@ -1,0 +1,16 @@
+# HTTP
+requests>=2.31
+
+# intentionally not using the Open Library Client
+python-dotenv>=1.0
+
+# Dev tools
+black>=24.0
+pytest>=8.0
+
+# server.py (FastAPI, run by uvicorn); httpx2 for FastAPI's TestClient in the tests
+# (Starlette's TestClient prefers httpx2; with only httpx it warns of a deprecation)
+# NOTE: We don't know yet if muninn actually needs something to run on the NAS
+fastapi
+uvicorn
+httpx2
