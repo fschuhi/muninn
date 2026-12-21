@@ -8,9 +8,9 @@
 
 ## 📍 Current Session Pointer
 
-**Where we are:** Scaffold in place: macOS-only `Makefile`, package `src/muninn/` (only `__init__.py` so far), `make setup` installs Playwright and its Chromium, `jobs.toml` describes the first job `kamera`. No runnable code yet.
+**Where we are:** The prototype works. `python -m muninn run kamera` on the Mac logs in to the camera, records it for `duration_seconds`, and writes one video (`.webm`) and one screenshot to `output/kamera/`. The tests for `jobs.py` are all green.
 
-**What's next:** First working prototype: `python -m muninn run kamera` on the Mac opens the camera page in headless Chromium, records it for `duration_seconds`, and writes one video and one screenshot to `output/kamera/`. This is a milestone: I run it. Start by looking at `userimage.html` together to decide on the `selector` for `kamera`.
+**What's next:** A research session, before any code: understand how the `kamera` job can be deployed to the Lenovo. Start with an introduction to how the Mac, the Lenovo and the camera are connected in the home network. The questions are in `TODO.md`, "Deploy `kamera` to the Lenovo". The MP4 conversion comes after that.
 
 ---
 
@@ -29,7 +29,7 @@ muninn runs headless on Windows: the Parallels VM for testing, the Lenovo in the
 
 ## 🗺️ Roadmap
 
-1. **Prototype:** command line, one run of one job (`kamera`) on the Mac.
+1. ~~**Prototype:** command line, one run of one job (`kamera`) on the Mac.~~ Done.
 2. **Screenshots and timelapse:** screenshots at an interval during a run; a timelapse built from them.
 3. **Second job:** DWD rain radar.
 4. **Windows:** run in the Parallels VM from the same working tree via `Y:`; then set up the Lenovo (Windows 11 Pro) and run it there.

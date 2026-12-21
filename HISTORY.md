@@ -11,4 +11,5 @@
 
 ### 
 
+- **2026-12-22:** First prototype: `python -m muninn run kamera` records the Mobotix camera on the Mac as video and screenshot.
 - **2026-12-21:** Scaffold cleaned up, first job described
