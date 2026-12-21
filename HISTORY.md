@@ -9,4 +9,6 @@
 
 ---
 
-TBA
+### 
+
+- **2026-12-21:** Scaffold cleaned up, first job described

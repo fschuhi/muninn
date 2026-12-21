@@ -14,9 +14,30 @@
 
 ## Prioritized TODOs
 
-TBA
+- **First prototype:** `python -m muninn run kamera` reads `jobs.toml` (`tomllib`), launches headless Chromium, opens `url`, records a video for `duration_seconds`, takes one screenshot, and saves both under `output/kamera/` with a timestamp in the file name. Module layout, file names and timestamp format are settled in the step.
+- **Look at `userimage.html`:** page structure, how the camera image refreshes, which element to capture. Then set `selector` for `kamera`. _Needs investigation_
+- **First tests:** unit tests for loading `jobs.toml` (missing file, unknown job, missing required field). The run itself is tested manually.
 
 
 ## Backlog TODOs
 
-TBA
+### Recording
+
+- Screenshots at an interval during a run; timelapse built from the screenshots. _Needs investigation_ (which tool assembles the timelapse)
+- Playwright `channel="msedge"` for pages whose player needs H.264 or AAC (the Chromium bundled with Playwright has neither).
+
+### Jobs
+
+- DWD rain radar job: find the page and the film element; check whether a cookie banner appears in a fresh headless browser. _Needs investigation_
+- `python-dotenv` is unused while no job needs a login. Keep or remove.
+
+### Windows
+
+- Run in the Parallels VM from the same working tree via `Y:` (`.venv-win`; a Windows branch in the `Makefile` only if needed).
+- Lenovo setup: Remote Desktop on; lid close does nothing; sleep never; battery charge limit in Lenovo Vantage; Windows Update active hours; Python, venv, `python -m playwright install chromium`.
+- Windows Task Scheduler: one task per job, "Run whether user is logged on or not". _Needs investigation_
+
+### Later
+
+- FastAPI layer that starts runs from the network.
+- Copy outputs to the Synology NAS after a run.
