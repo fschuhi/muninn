@@ -38,7 +38,7 @@ def run(job: Job) -> None:
 
     # Playwright chooses the video's file name itself, so it records into a temporary folder first.
     with TemporaryDirectory() as temp_dir, sync_playwright() as playwright:
-        browser = playwright.chromium.launch()
+        browser = playwright.chromium.launch(channel="msedge")
         context = browser.new_context(
             viewport=viewport,
             http_credentials=load_login(job.name),

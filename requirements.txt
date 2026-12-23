@@ -1,4 +1,4 @@
-# Browser automation; make setup also downloads Playwright's Chromium
+# Browser automation; make setup also downloads Playwright's ffmpeg
 playwright>=1.40
 
 # Secrets (e.g. passwords) from .env

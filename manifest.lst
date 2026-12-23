@@ -31,6 +31,7 @@ pyproject.toml
 jobs.toml
 
 ### --- src ---
+src/muninn/__main__.py
 #src/muninn/__init__.py
 src/muninn/jobs.py
 src/muninn/run.py
