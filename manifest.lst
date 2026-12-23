@@ -32,8 +32,11 @@ jobs.toml
 
 ### --- src ---
 #src/muninn/__init__.py
+src/muninn/jobs.py
+src/muninn/run.py
 
 ### --- Tests ---
+tests/test_jobs.py
 
 ### --- DevOps tools ---
 #tools/concat_files.py
