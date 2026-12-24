@@ -41,5 +41,6 @@ tests/test_jobs.py
 
 ### --- DevOps tools ---
 #tools/concat_files.py
+tools/obs_experiment.py
 
 ### --- Output (generated), not tracked in git ---
