@@ -1,6 +1,9 @@
 # Browser automation; make setup also downloads Playwright's ffmpeg
 playwright>=1.40
 
+# Remote control of OBS
+obsws-python>=1.8
+
 # Secrets (e.g. passwords) from .env
 python-dotenv>=1.0
 
