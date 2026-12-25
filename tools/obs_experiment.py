@@ -3,7 +3,9 @@
 Start it in the project folder: .venv-win/Scripts/python tools/obs_experiment.py
 """
 
+import ctypes
 import time
+from ctypes import wintypes
 from pathlib import Path
 
 from dotenv import dotenv_values
@@ -23,6 +25,52 @@ WINDOW_TITLE = "muninn kamera"
 
 # The name of the source in OBS, as shown in its Sources list.
 SOURCE_NAME = "Window Capture"
+
+
+def print_window_state(obs: ReqClient) -> None:
+    """Print what OBS and Windows know about the Edge windows, to find out why OBS shows no picture."""
+    source = obs.get_source_active(SOURCE_NAME)
+    selected_window = obs.get_input_settings(SOURCE_NAME).input_settings["window"]
+    print("--- Window state ---")
+    # !a: print invisible characters in titles as codes, e.g. \u200b.
+    print(f"OBS: selected window: {selected_window!a}")
+    print(f"OBS: source active: {source.video_active}, showing: {source.video_showing}")
+
+    user32 = ctypes.WinDLL("user32")
+    dwmapi = ctypes.WinDLL("dwmapi")
+    user32.GetForegroundWindow.restype = wintypes.HWND
+    foreground_window = user32.GetForegroundWindow()
+
+    def print_if_relevant(window: int, _: int) -> bool:
+        """Print one window if it is in front or may belong to Edge. Return True, so that Windows continues."""
+        handle = wintypes.HWND(window)
+        text = ctypes.create_unicode_buffer(512)
+        user32.GetWindowTextW(handle, text, 512)
+        title = text.value
+        user32.GetClassNameW(handle, text, 512)
+        window_class = text.value
+        visible = bool(user32.IsWindowVisible(handle))
+
+        # Edge has many invisible helper windows. OBS ignores them, so only ours is interesting then.
+        if window == foreground_window or (
+            window_class.startswith("Chrome_WidgetWin") and (visible or WINDOW_TITLE in title)
+        ):
+            minimized = bool(user32.IsIconic(handle))
+            # Cloaked = Windows hides the window although it counts as visible, e.g. on another virtual desktop.
+            cloaked = wintypes.DWORD(0)
+            dwmwa_cloaked = wintypes.DWORD(14)
+            dwmapi.DwmGetWindowAttribute(handle, dwmwa_cloaked, ctypes.byref(cloaked), ctypes.sizeof(cloaked))
+            area = wintypes.RECT()
+            user32.GetClientRect(handle, ctypes.byref(area))
+            print(f"Windows: {title!a} ({window_class})")
+            print(
+                f"    visible: {visible}, minimized: {minimized}, cloaked: {cloaked.value}, "
+                f"in front: {window == foreground_window}, size: {area.right} x {area.bottom}"
+            )
+        return True
+
+    window_callback = ctypes.WINFUNCTYPE(wintypes.BOOL, wintypes.HWND, wintypes.LPARAM)
+    user32.EnumWindows(window_callback(print_if_relevant), wintypes.LPARAM(0))
 
 
 def main() -> None:
@@ -74,6 +122,7 @@ def main() -> None:
                 if transform["sourceWidth"] > 0:
                     break
                 if time.monotonic() > give_up_at:
+                    print_window_state(obs)
                     raise SystemExit(f"OBS shows no picture of the window after {PICTURE_TIMEOUT_SECONDS} seconds")
                 time.sleep(0.2)
             print(f"Picture: {transform['sourceWidth']:.0f} x {transform['sourceHeight']:.0f}")
