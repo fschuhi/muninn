@@ -34,7 +34,8 @@ def select_window(obs: ReqClient) -> None:
     """Find our window in the window list of OBS and select it in the source."""
     # The same list as in OBS: Properties of the source -> Window.
     windows = obs.get_input_properties_list_property_items(SOURCE_NAME, "window").property_items
-    window = next((item for item in windows if WINDOW_TITLE in item["itemName"]), None)
+    # OBS keeps the window selected last in the list even if it no longer exists, but not as enabled.
+    window = next((item for item in windows if item["itemEnabled"] and WINDOW_TITLE in item["itemName"]), None)
     if window is None:
         raise SystemExit(f"OBS does not see a window with the title '{WINDOW_TITLE}'")
     # overlay=True: change only the window and keep the other settings of the source.
