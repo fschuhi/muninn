@@ -4,6 +4,7 @@
 
 [jobs.kamera]
 url = "http://192.168.178.220/control/faststream.jpg?stream=full&fps=16"
+recorder = "playwright"
 duration_seconds = 30
 viewport_width = 1280
 viewport_height = 960

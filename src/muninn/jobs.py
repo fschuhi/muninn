@@ -4,6 +4,9 @@ import tomllib
 from dataclasses import dataclass, fields
 from pathlib import Path
 
+# The programs that can record the video of a job.
+RECORDERS = ("obs", "playwright")
+
 
 class JobError(Exception):
     """A job cannot be loaded. The message is meant to be shown on the command line as it is."""
@@ -15,6 +18,7 @@ class Job:
 
     name: str
     url: str
+    recorder: str
     duration_seconds: int
     viewport_width: int
     viewport_height: int
@@ -44,5 +48,10 @@ def load_job(name: str, jobs_path: Path) -> Job:
     unknown_fields = job_table.keys() - required_fields
     if unknown_fields:
         raise JobError(f"Job '{name}' has unknown fields: {', '.join(sorted(unknown_fields))}")
+
+    if job_table["recorder"] not in RECORDERS:
+        raise JobError(
+            f"Job '{name}' has an unknown recorder '{job_table['recorder']}'. Known recorders: {', '.join(RECORDERS)}"
+        )
 
     return Job(name=name, **job_table)
