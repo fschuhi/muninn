@@ -20,11 +20,26 @@ RECORDING_SECONDS = 10
 # How long OBS may take to show the picture of the window.
 PICTURE_TIMEOUT_SECONDS = 10
 
+# If there is no picture after this time, look for the window again: its title may have changed.
+SELECT_AGAIN_SECONDS = 2
+
 # Only this window has this title, so OBS can find it among all the others.
 WINDOW_TITLE = "muninn kamera"
 
 # The name of the source in OBS, as shown in its Sources list.
 SOURCE_NAME = "Window Capture"
+
+
+def select_window(obs: ReqClient) -> None:
+    """Find our window in the window list of OBS and select it in the source."""
+    # The same list as in OBS: Properties of the source -> Window.
+    windows = obs.get_input_properties_list_property_items(SOURCE_NAME, "window").property_items
+    window = next((item for item in windows if WINDOW_TITLE in item["itemName"]), None)
+    if window is None:
+        raise SystemExit(f"OBS does not see a window with the title '{WINDOW_TITLE}'")
+    # overlay=True: change only the window and keep the other settings of the source.
+    obs.set_input_settings(SOURCE_NAME, {"window": window["itemValue"]}, overlay=True)
+    print(f"Window: {window['itemName']}")
 
 
 def print_window_state(obs: ReqClient) -> None:
@@ -104,19 +119,13 @@ def main() -> None:
         with ReqClient(host="localhost", port=4455, password=password, timeout=5) as obs:
             print(f"Connected to OBS {obs.get_version().obs_version}")
 
-            # The same list as in OBS: Properties of the source -> Window.
-            windows = obs.get_input_properties_list_property_items(SOURCE_NAME, "window").property_items
-            window = next((item for item in windows if WINDOW_TITLE in item["itemName"]), None)
-            if window is None:
-                raise SystemExit(f"OBS does not see a window with the title '{WINDOW_TITLE}'")
-            # overlay=True: change only the window and keep the other settings of the source.
-            obs.set_input_settings(SOURCE_NAME, {"window": window["itemValue"]}, overlay=True)
-            print(f"Window: {window['itemName']}")
+            select_window(obs)
 
             # As long as OBS has no picture of the window, the width of the source is 0.
             scene_name = obs.get_current_program_scene().scene_name
             scene_item_id = obs.get_scene_item_id(scene_name, SOURCE_NAME).scene_item_id
             give_up_at = time.monotonic() + PICTURE_TIMEOUT_SECONDS
+            select_again_at = time.monotonic() + SELECT_AGAIN_SECONDS
             while True:
                 transform = obs.get_scene_item_transform(scene_name, scene_item_id).scene_item_transform
                 if transform["sourceWidth"] > 0:
@@ -124,6 +133,11 @@ def main() -> None:
                 if time.monotonic() > give_up_at:
                     print_window_state(obs)
                     raise SystemExit(f"OBS shows no picture of the window after {PICTURE_TIMEOUT_SECONDS} seconds")
+                if time.monotonic() > select_again_at:
+                    # OBS compares the whole title, and it contains the name of the Edge profile.
+                    # Edge renames the profile shortly after the start, so OBS may look for the old title.
+                    select_window(obs)
+                    select_again_at = time.monotonic() + SELECT_AGAIN_SECONDS
                 time.sleep(0.2)
             print(f"Picture: {transform['sourceWidth']:.0f} x {transform['sourceHeight']:.0f}")
 
