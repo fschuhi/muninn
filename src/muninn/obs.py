@@ -19,6 +19,9 @@ PICTURE_TIMEOUT_SECONDS = 10
 # If there is no picture after this time, look for the window again: its title may have changed.
 SELECT_AGAIN_SECONDS = 2
 
+# How long OBS may take to finish the video after the recording has stopped.
+VIDEO_TIMEOUT_SECONDS = 30
+
 # obsws_python prints a long report for every error, although it also raises the error. ObsError says it shorter.
 logging.getLogger("obsws_python").setLevel(logging.CRITICAL)
 
@@ -84,6 +87,13 @@ def record_video(obs: ReqClient, duration_seconds: int) -> Path:
     finally:
         # Also after Ctrl+C: otherwise OBS would go on recording.
         video_path = obs.stop_record().output_path
+
+    # OBS answers at once but still writes the end of the video. Only a finished video can be moved.
+    give_up_at = time.monotonic() + VIDEO_TIMEOUT_SECONDS
+    while obs.get_record_status().output_active:
+        if time.monotonic() > give_up_at:
+            raise ObsError(f"OBS did not finish the video {video_path} within {VIDEO_TIMEOUT_SECONDS} seconds")
+        time.sleep(0.1)
     return Path(video_path)
 
 

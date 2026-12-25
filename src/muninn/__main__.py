@@ -5,6 +5,7 @@ import sys
 from pathlib import Path
 
 from muninn.jobs import JobError, load_job
+from muninn.obs import ObsError
 from muninn.run import RunError, run
 
 
@@ -20,7 +21,7 @@ def main() -> int:
         job = load_job(arguments.job_name, Path("jobs.toml"))
         print(f"Recording '{job.name}' for {job.duration_seconds} seconds ...")
         run(job)
-    except (JobError, RunError) as error:
+    except (JobError, ObsError, RunError) as error:
         print(error, file=sys.stderr)
         return 1
 

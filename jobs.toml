@@ -1,10 +1,13 @@
 # muninn -- jobs
 #
 # One table per job: [jobs.<name>].
+#
+# recorder: "obs" (video as .mp4) or "playwright" (video as .webm).
+# viewport_width, viewport_height: size of the page. So far only for "playwright"; with "obs", it fills the screen.
 
 [jobs.kamera]
 url = "http://192.168.178.220/control/faststream.jpg?stream=full&fps=16"
-recorder = "playwright"
-duration_seconds = 30
+recorder = "obs"
+duration_seconds = 10
 viewport_width = 1280
 viewport_height = 960
