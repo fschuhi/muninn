@@ -8,9 +8,9 @@
 
 ## 📍 Current Session Pointer
 
-**Where we are:** `python -m muninn run kamera` works on Windows, in the Parallels VM: it opens the camera in Edge, records it for `duration_seconds`, and writes one video (`.webm`) and one screenshot to `output/kamera/`. The tests for `jobs.py` are all green.
+**Where we are:** `python -m muninn run kamera` works on Windows, in the Parallels VM, and records with OBS: it opens the camera in Edge in full screen, lets OBS record this window, and writes one video (`.mp4`) and one screenshot to `output/kamera/`. The tests for `jobs.py` are all green.
 
-**What's next:** A research session, before any code: how OBS Studio works on Windows, and how muninn can control it from Python. The goal is to know enough for a small first experiment: record the camera with OBS. The questions are in `TODO.md`, "Understand OBS on Windows".
+**What's next:** The Lenovo: reach it from the Mac, set it up, and make the same recording there. I am new to remote access and networking, so this goes in small steps, and understanding it is part of the goal. The steps and questions are in `TODO.md`, "Lenovo".
 
 ---
 
@@ -25,20 +25,20 @@ The first use is weather observation:
 
 muninn runs on Windows 11: in the Parallels VM for development and tests, on the Lenovo in the network cabinet in production.
 
-OBS Studio is the intended video recorder and writes MP4. Playwright controls the browser (open the page, log in, click) and takes the screenshots. Playwright's own video recording stays available.
+OBS Studio is the video recorder and writes MP4. Playwright controls the browser (open the page, log in, click) and takes the screenshots. Playwright's own video recording stays available.
 
 ---
 
 ## 🗺️ Roadmap
 
 1. ~~**Prototype:** command line, one run of one job (`kamera`), recorded by Playwright in Edge.~~ Done.
-2. **OBS research:** understand OBS on Windows and how to control it from Python.
-3. **First OBS recording:** the camera, recorded by OBS. A small experiment, not yet part of muninn.
-4. **OBS in muninn:** a run uses OBS for the video, and Playwright for the browser and the screenshots.
+2. ~~**OBS research:** understand OBS on Windows and how to control it from Python.~~ Done.
+3. ~~**First OBS recording:** the camera, recorded by OBS.~~ Done.
+4. ~~**OBS in muninn:** a run uses OBS for the video, and Playwright for the browser and the screenshots.~~ Done.
 5. **Lenovo:** set it up (Windows 11 Pro), manage it remotely from the Mac, and run muninn there.
 6. **Schedule:** runs start at a given time, or every so many minutes or hours. First candidate: Windows Task Scheduler.
 7. **Screenshots and timelapse:** screenshots at an interval during a run; a timelapse built from them.
-8. **Second job:** DWD rain radar.
+8. **Second job:** DWD rain radar. Only after the Lenovo: every new job should be quick to test there.
 9. **Later, maybe:** a FastAPI layer to start runs from the network; outputs moved to the Synology NAS.
 
 ---
@@ -46,4 +46,5 @@ OBS Studio is the intended video recorder and writes MP4. Playwright controls th
 ## 🧭 Goals that need a strategy discussion
 
 - Where outputs live long term (Lenovo disk or NAS), and how long they are kept.
+- The Lenovo beyond muninn: what else can it do for me once I can reach it from the Mac? Ideas: SSH, a backup machine, access to the internet through a VPN. I have more unused machines, so what I learn here counts more than once.
 - Playwright for integration tests in other projects (`ostara-walks`, the JavaScript apps). A separate arc; muninn is where I learn Playwright first.

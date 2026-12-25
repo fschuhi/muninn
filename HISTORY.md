@@ -11,6 +11,7 @@
 
 ### 
 
+- **2026-12-25:** muninn records with OBS: `kamera` as MP4, controlled from Python.
 - **2026-12-24:** muninn moved from macOS to Windows: first `kamera` recording in Edge, in the Parallels VM.
 - **2026-12-22:** First prototype: `python -m muninn run kamera` records the Mobotix camera on the Mac as video and screenshot.
 - **2026-12-21:** Scaffold cleaned up, first job described
