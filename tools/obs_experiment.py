@@ -4,30 +4,60 @@ Start it in the project folder: .venv-win/Scripts/python tools/obs_experiment.py
 """
 
 import time
+from pathlib import Path
 
 from dotenv import dotenv_values
 from obsws_python import ReqClient
+from playwright.sync_api import sync_playwright
+
+from muninn.jobs import load_job
+from muninn.run import load_login
 
 RECORDING_SECONDS = 10
 
+# Only this window has this title, so OBS can find it among all the others.
+WINDOW_TITLE = "muninn kamera"
+
 
 def main() -> None:
-    """Connect to OBS, record what it shows for RECORDING_SECONDS, and print where the video is."""
+    """Open the camera in Edge, record what OBS shows for RECORDING_SECONDS, and print where the video is."""
+    job = load_job("kamera", Path("jobs.toml"))
+
     # interpolate=False: a password containing ${...} must stay exactly as written.
     password = dotenv_values(".env", interpolate=False)["OBS_WEBSOCKET_PASSWORD"]
 
-    # Without a timeout, Python would wait forever if OBS does not answer.
-    with ReqClient(host="localhost", port=4455, password=password, timeout=5) as obs:
-        print(f"Connected to OBS {obs.get_version().obs_version}")
+    with sync_playwright() as playwright:
+        # headless=False: OBS can only record a window that is visible.
+        browser = playwright.chromium.launch(channel="msedge", headless=False)
+        # no_viewport=True: the page takes the size of the window.
+        context = browser.new_context(no_viewport=True, http_credentials=load_login(job.name))
+        page = context.new_page()
+        # "commit" = continue once the site starts answering. A camera stream never finishes loading.
+        page.goto(job.url, wait_until="commit")
+        page.locator("img").wait_for()
 
-        obs.start_record()
-        print(f"Recording for {RECORDING_SECONDS} seconds ...")
-        try:
-            time.sleep(RECORDING_SECONDS)
-        finally:
-            # Also after Ctrl+C: otherwise OBS would go on recording.
-            video_path = obs.stop_record().output_path
-        print(f"Video: {video_path}")
+        # Full screen, like F11. Playwright has no command for it, so we ask the browser directly.
+        browser_session = context.new_cdp_session(page)
+        window_id = browser_session.send("Browser.getWindowForTarget")["windowId"]
+        browser_session.send(
+            "Browser.setWindowBounds", {"windowId": window_id, "bounds": {"windowState": "fullscreen"}}
+        )
+        page.evaluate("title => { document.title = title }", WINDOW_TITLE)
+
+        # Without a timeout, Python would wait forever if OBS does not answer.
+        with ReqClient(host="localhost", port=4455, password=password, timeout=5) as obs:
+            print(f"Connected to OBS {obs.get_version().obs_version}")
+
+            obs.start_record()
+            print(f"Recording for {RECORDING_SECONDS} seconds ...")
+            try:
+                time.sleep(RECORDING_SECONDS)
+            finally:
+                # Also after Ctrl+C: otherwise OBS would go on recording.
+                video_path = obs.stop_record().output_path
+            print(f"Video: {video_path}")
+
+        browser.close()
 
 
 if __name__ == "__main__":
