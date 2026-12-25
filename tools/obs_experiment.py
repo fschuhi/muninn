@@ -15,6 +15,9 @@ from muninn.run import load_login
 
 RECORDING_SECONDS = 10
 
+# How long OBS may take to show the picture of the window.
+PICTURE_TIMEOUT_SECONDS = 10
+
 # Only this window has this title, so OBS can find it among all the others.
 WINDOW_TITLE = "muninn kamera"
 
@@ -61,6 +64,19 @@ def main() -> None:
             # overlay=True: change only the window and keep the other settings of the source.
             obs.set_input_settings(SOURCE_NAME, {"window": window["itemValue"]}, overlay=True)
             print(f"Window: {window['itemName']}")
+
+            # As long as OBS has no picture of the window, the width of the source is 0.
+            scene_name = obs.get_current_program_scene().scene_name
+            scene_item_id = obs.get_scene_item_id(scene_name, SOURCE_NAME).scene_item_id
+            give_up_at = time.monotonic() + PICTURE_TIMEOUT_SECONDS
+            while True:
+                transform = obs.get_scene_item_transform(scene_name, scene_item_id).scene_item_transform
+                if transform["sourceWidth"] > 0:
+                    break
+                if time.monotonic() > give_up_at:
+                    raise SystemExit(f"OBS shows no picture of the window after {PICTURE_TIMEOUT_SECONDS} seconds")
+                time.sleep(0.2)
+            print(f"Picture: {transform['sourceWidth']:.0f} x {transform['sourceHeight']:.0f}")
 
             obs.start_record()
             print(f"Recording for {RECORDING_SECONDS} seconds ...")
