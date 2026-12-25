@@ -18,6 +18,9 @@ RECORDING_SECONDS = 10
 # Only this window has this title, so OBS can find it among all the others.
 WINDOW_TITLE = "muninn kamera"
 
+# The name of the source in OBS, as shown in its Sources list.
+SOURCE_NAME = "Window Capture"
+
 
 def main() -> None:
     """Open the camera in Edge, record what OBS shows for RECORDING_SECONDS, and print where the video is."""
@@ -43,10 +46,21 @@ def main() -> None:
             "Browser.setWindowBounds", {"windowId": window_id, "bounds": {"windowState": "fullscreen"}}
         )
         page.evaluate("title => { document.title = title }", WINDOW_TITLE)
+        # Edge needs a moment to show the new title on the window.
+        page.wait_for_timeout(1000)
 
         # Without a timeout, Python would wait forever if OBS does not answer.
         with ReqClient(host="localhost", port=4455, password=password, timeout=5) as obs:
             print(f"Connected to OBS {obs.get_version().obs_version}")
+
+            # The same list as in OBS: Properties of the source -> Window.
+            windows = obs.get_input_properties_list_property_items(SOURCE_NAME, "window").property_items
+            window = next((item for item in windows if WINDOW_TITLE in item["itemName"]), None)
+            if window is None:
+                raise SystemExit(f"OBS does not see a window with the title '{WINDOW_TITLE}'")
+            # overlay=True: change only the window and keep the other settings of the source.
+            obs.set_input_settings(SOURCE_NAME, {"window": window["itemValue"]}, overlay=True)
+            print(f"Window: {window['itemName']}")
 
             obs.start_record()
             print(f"Recording for {RECORDING_SECONDS} seconds ...")
