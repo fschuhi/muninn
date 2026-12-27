@@ -1,7 +1,7 @@
 # muninn -- Makefile
 #
 # muninn is set up, tested and run on Windows, from Git Bash (Parallels VM for
-# development, the Lenovo in production). The Mac terminal is for collaboration:
+# development, the T590 in production). The Mac terminal is for collaboration:
 # patches, commit hash, filesdump. The Mac needs no venv.
 
 # --- Variables ---
