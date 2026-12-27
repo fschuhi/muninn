@@ -84,6 +84,26 @@ muninn controls OBS, but these settings are made once by hand, on every machine:
 
 The recording folder in OBS does not matter: muninn moves the finished video to `output/<job>/`.
 
+### Reaching the Lenovo
+
+The Lenovo is used from the Mac through Remote Desktop. Its address in the home network is `192.168.178.116`.
+
+These settings are made once, on the Lenovo:
+
+1. **Settings -> Network & internet -> Wi-Fi -> properties of the Wi-Fi:** Private network.
+2. **Answer to `ping`:** in a terminal opened as administrator, run `Set-NetFirewallRule -Name "CoreNet-Diag-ICMP4-EchoRequest-In" -Profile Private -Enabled True`.
+3. **Settings -> System -> Remote Desktop:** On. Windows opens the firewall for it. Never create a port forwarding (Portfreigabe) for it in the FRITZ!Box.
+4. **Settings -> System -> Power & battery:** when plugged in, sleep and hibernate never, and closing the lid does nothing.
+
+On the Mac, install Windows App (by Microsoft, from the App Store) and add a PC with the address above. The login is the email address and password of the Microsoft account; the PIN does not work. Set the resolution to `1920x1080`, the same as on the Lenovo's own screen: with a smaller one, Windows rearranges the desktop icons.
+
+If the connection fails, check in the Mac terminal:
+
+```bash
+ping -c 4 192.168.178.116          # is the Lenovo awake and in the network?
+nc -vz -G 5 192.168.178.116 3389   # does Remote Desktop accept connections?
+```
+
 ### Known limitations
 
 - With `obs`, Edge opens in full screen and must not be minimized during the recording. The video shows the whole page, including empty space beside a picture such as the camera's.

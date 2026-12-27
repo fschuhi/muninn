@@ -11,6 +11,9 @@
 
 ### 
 
+- **2026-12-26:** The Lenovo (ThinkPad T590) can be reached from the Mac: it answers `ping`, and Remote Desktop works, also with the lid closed and after a restart. It no longer sleeps, and the battery charge is limited.
+- **2026-12-26:** The Lenovo no longer gets hot: the Dropbox updater was stuck and kept one of its eight logical processors busy all the time. Dropbox is uninstalled.
+- **2026-12-26:** `kamera` recording judged in daylight: the quality is good, even in poor light.
 - **2026-12-25:** muninn records with OBS: `kamera` as MP4, controlled from Python.
 - **2026-12-24:** muninn moved from macOS to Windows: first `kamera` recording in Edge, in the Parallels VM.
 - **2026-12-22:** First prototype: `python -m muninn run kamera` records the Mobotix camera on the Mac as video and screenshot.

@@ -14,12 +14,8 @@
 
 ## Prioritized TODOs
 
-- **Reach the Lenovo from the Mac:** first step of the "Lenovo" section below. Find out its address in the home network and whether the Mac gets an answer from it. _Needs investigation_
-- ~~**Understand OBS on Windows.**~~ Done: muninn uses Window Capture and controls OBS through its WebSocket server. The OBS settings are in `README.md`, "Setting up OBS".
-- ~~**First OBS recording of the camera.**~~ Done, by hand and from Python.
-- ~~**OBS in muninn.**~~ Done: the field `recorder` in `jobs.toml` says for each job who records the video.
-- ~~**Run in the Parallels VM.**~~ Done: `make setup` and `make test` in Git Bash; `run.py` starts the installed Edge.
-- ~~**Judge the `kamera` recording in daylight.**~~ Done: the quality is good, even in poor light.
+- **Prepare the Lenovo for muninn:** Git Bash, GNU Make and Python; clone the repo; `make setup`; `.env`; OBS. Step 3 of the "Lenovo" section below.
+- ~~**Reach the Lenovo from the Mac.**~~ Done: it answers `ping`, and Remote Desktop shows its desktop on the Mac. How to do it is in `README.md`, "Reaching the Lenovo".
 
 
 ## Backlog TODOs
@@ -43,16 +39,27 @@
 
 One step at a time, each explained before it is done:
 
-1. Network: how the Mac, the Lenovo and the camera find each other (addresses, names, router). Can the Lenovo reach the camera at `192.168.178.220`? _Needs investigation_
-2. Remote access: see and use the Lenovo from the Mac. Remote Desktop shows the desktop, SSH gives a command line. Which one for what? _Needs investigation_
-3. Setup: lid close does nothing; sleep never; battery charge limit in Lenovo Vantage; Windows Update active hours; Git Bash, GNU Make and Python; clone the repo; `make setup`; `.env`; OBS as described in `README.md`, "Setting up OBS".
+1. ~~Network: how the Mac, the Lenovo and the camera find each other.~~ Done: the Lenovo has the address `192.168.178.116` (Wi-Fi) and reaches the camera at `192.168.178.220`.
+2. Remote access: see and use the Lenovo from the Mac.
+    - ~~Remote Desktop, for everything that needs the desktop.~~ Done: it also works with the lid closed, after a restart and after a night.
+    - SSH, for a command line on the Lenovo. Later, once muninn runs there.
+3. Setup:
+    - ~~Lid close does nothing; sleep never; battery charge limit in Lenovo Vantage.~~ Done: charging starts below 40% and stops at 45%.
+    - Git Bash, GNU Make and Python; clone the repo; `make setup`; `.env`; OBS as described in `README.md`, "Setting up OBS".
+    - Windows Update active hours.
 4. The first recording on the Lenovo.
+5. Before it moves into the network cabinet:
+    - Have the battery replaced or removed: it has 1988 charge cycles. The model is a ThinkPad T590, product number `20N4CTO1WW`.
+    - Cable or Wi-Fi? With a cable, the Lenovo gets another address. Then let the FRITZ!Box always assign the same one.
+    - Test OBS with the lid closed and after Remote Desktop disconnects, see the open questions.
 
 Open questions:
 
+- Does OBS get a picture while the lid is closed? The screen of the Lenovo is off then. _Needs investigation_
 - Does OBS still get a picture after Remote Desktop disconnects? Windows may stop drawing the desktop then. If so, we need another way to look at the Lenovo. _Needs investigation_
 - Locked screen: in the VM, a running recording goes on while Windows is locked. Does a recording also start while it is locked, and how does the Lenovo behave? _Needs investigation_
 - How do later updates of the code get to the Lenovo, and how does `.env` get there? _Needs investigation_
+- Dropbox is uninstalled, because its updater kept the processor busy and the Lenovo hot. After installing it again: does the updater stay quiet?
 - NAS: how does the Lenovo access it, and does a run save there directly or copy its files there afterwards? _Needs investigation_
 - VPN: if the Lenovo is connected to a VPN, can the Mac still reach it, and can it still reach the camera and the NAS? Can muninn switch the VPN on and off for a job? _Needs investigation_
 

@@ -8,9 +8,9 @@
 
 ## 📍 Current Session Pointer
 
-**Where we are:** `python -m muninn run kamera` works on Windows, in the Parallels VM, and records with OBS: it opens the camera in Edge in full screen, lets OBS record this window, and writes one video (`.mp4`) and one screenshot to `output/kamera/`. The tests for `jobs.py` are all green.
+**Where we are:** `python -m muninn run kamera` works on Windows, in the Parallels VM, and records with OBS: it opens the camera in Edge in full screen, lets OBS record this window, and writes one video (`.mp4`) and one screenshot to `output/kamera/`. The tests for `jobs.py` are all green. The Lenovo can be reached from the Mac with Remote Desktop, also with its lid closed; muninn is not installed there yet.
 
-**What's next:** The Lenovo: reach it from the Mac, set it up, and make the same recording there. I am new to remote access and networking, so this goes in small steps, and understanding it is part of the goal. The steps and questions are in `TODO.md`, "Lenovo".
+**What's next:** Prepare the Lenovo for muninn (Git Bash, GNU Make, Python, the repo, OBS) and make the same recording there. I am new to remote access and networking, so this goes in small steps, and understanding it is part of the goal. The steps and questions are in `TODO.md`, "Lenovo".
 
 ---
 
