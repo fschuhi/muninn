@@ -14,7 +14,9 @@
 
 ## Prioritized TODOs
 
-- **Test OBS on the T590 without anyone watching:** lid closed, Remote Desktop disconnected. Does it still record a picture? See the open questions in the "T590" section below.
+- **Test the HDMI dummy plug:** it pretends to be a monitor. With the plug in and the lid closed, does VNC show a picture, and does `kamera` record?
+- **Start after a restart:** the T590 signs itself in and starts OBS, e.g. after a Windows update in the night. _Needs investigation_
+- ~~**Test OBS on the T590 without anyone watching.**~~ Done: it records with the lid closed and nobody connected, as long as the last visit was with VNC and not with Remote Desktop.
 - ~~**Prepare the T590 for muninn.**~~ Done: how to do it is in `README.md`, "Setting up a new machine".
 - ~~**First recording on the T590.**~~ Done: `kamera`, while connected with Remote Desktop.
 - ~~**Reach the T590 from the Mac.**~~ Done: it answers `ping`, and Remote Desktop shows its desktop on the Mac. How to do it is in `README.md`, "Reaching the T590".
@@ -44,6 +46,7 @@ One step at a time, each explained before it is done:
 1. ~~Network: how the Mac, the T590 and the camera find each other.~~ Done: the T590 has the address `192.168.178.116` (Wi-Fi) and reaches the camera at `192.168.178.220`.
 2. Remote access: see and use the T590 from the Mac.
     - ~~Remote Desktop, for everything that needs the desktop.~~ Done: it also works with the lid closed, after a restart and after a night.
+    - ~~VNC, to look in without disturbing OBS.~~ Done: how to do it is in `README.md`, "Reaching the T590".
     - SSH, for a command line on the T590. Later, once muninn runs there.
 3. Setup:
     - ~~Lid close does nothing; sleep never; battery charge limit in Lenovo Vantage.~~ Done: charging starts below 40% and stops at 45%.
@@ -53,12 +56,13 @@ One step at a time, each explained before it is done:
 5. Before it moves into the network cabinet:
     - Have the battery replaced or removed: it has 1988 charge cycles. The model is a ThinkPad T590, product number `20N4CTO1WW`.
     - Cable or Wi-Fi? With a cable, the T590 gets another address. Then let the FRITZ!Box always assign the same one.
-    - Test OBS with the lid closed and after Remote Desktop disconnects, see the open questions.
+    - The HDMI dummy plug, so that VNC works with the lid closed.
 
 Open questions:
 
-- Does OBS get a picture while the lid is closed? The screen of the T590 is off then. _Needs investigation_
-- Does OBS still get a picture after Remote Desktop disconnects? Windows may stop drawing the desktop then. If so, we need another way to look at the T590. _Needs investigation_
+- ~~Does OBS get a picture while the lid is closed?~~ Yes.
+- Does a recording still work after hours without anyone there? Windows may switch off or lock the screen by then. _Needs investigation_
+- ~~Does OBS still get a picture after Remote Desktop disconnects?~~ No. That is why VNC is the normal way.
 - Locked screen: in the VM, a running recording goes on while Windows is locked. Does a recording also start while it is locked, and how does the T590 behave? _Needs investigation_
 - ~~How do later updates of the code get to the T590, and how does `.env` get there?~~ Done: `git pull` in its own clone; `.env` by hand, through the clipboard.
 - Dropbox is uninstalled, because its updater kept the processor busy and the T590 hot. After installing it again: does the updater stay quiet?

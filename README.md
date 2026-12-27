@@ -101,26 +101,42 @@ The recording folder in OBS does not matter: muninn moves the finished video to 
 
 ### Reaching the T590
 
-The T590 is used from the Mac through Remote Desktop. Its address in the home network is `192.168.178.116`.
+The address of the T590 in the home network is `192.168.178.116`. There are two ways to use it from the Mac:
+
+- **VNC (the normal way)** shows a copy of the T590's own screen. The desktop stays where it is, so OBS goes on recording during and after a visit. The lid must be slightly open: with a closed lid, the picture is black.
+- **Remote Desktop (only for emergencies)** moves the desktop to the Mac. After disconnecting, the T590 is locked and OBS gets no picture until someone signs in at the T590 itself.
+
+For VNC, run this in the Mac terminal. It opens Screen Sharing, which is part of macOS:
+
+```bash
+open vnc://192.168.178.116
+```
+
+The arrow symbol at the top of the Screen Sharing window decides whether shortcuts such as Cmd+Tab go to the T590 or stay on the Mac.
+
+For Remote Desktop, install Windows App (by Microsoft, from the App Store) and add a PC with the address above. The login is the email address and password of the Microsoft account; the PIN does not work. Set the resolution to `1920x1080`, the same as on the T590's own screen: with a smaller one, Windows rearranges the desktop icons.
+
+If a connection fails, check in the Mac terminal:
+
+```bash
+ping -c 4 192.168.178.116          # is the T590 awake and in the network?
+nc -vz -G 5 192.168.178.116 5900   # does VNC accept connections?
+nc -vz -G 5 192.168.178.116 3389   # does Remote Desktop accept connections?
+```
 
 These settings are made once, on the T590:
 
 1. **Settings -> Network & internet -> Wi-Fi -> properties of the Wi-Fi:** Private network.
 2. **Answer to `ping`:** in a terminal opened as administrator, run `Set-NetFirewallRule -Name "CoreNet-Diag-ICMP4-EchoRequest-In" -Profile Private -Enabled True`.
-3. **Settings -> System -> Remote Desktop:** On. Windows opens the firewall for it. Never create a port forwarding (Portfreigabe) for it in the FRITZ!Box.
-4. **Settings -> System -> Power & battery:** when plugged in, sleep and hibernate never, and closing the lid does nothing.
+3. **Settings -> System -> Power & battery:** when plugged in, sleep and hibernate never, and closing the lid does nothing.
+4. **VNC:** run `winget install --id GlavSoft.TightVNC -e -i`. Choose Typical, keep the service and the firewall exception, and set a password for Remote Access. VNC uses only its first 8 characters.
+5. **Settings -> System -> Remote Desktop:** On. Windows opens the firewall for it.
 
-On the Mac, install Windows App (by Microsoft, from the App Store) and add a PC with the address above. The login is the email address and password of the Microsoft account; the PIN does not work. Set the resolution to `1920x1080`, the same as on the T590's own screen: with a smaller one, Windows rearranges the desktop icons.
-
-If the connection fails, check in the Mac terminal:
-
-```bash
-ping -c 4 192.168.178.116          # is the T590 awake and in the network?
-nc -vz -G 5 192.168.178.116 3389   # does Remote Desktop accept connections?
-```
+Never create a port forwarding (Portfreigabe) in the FRITZ!Box for VNC or Remote Desktop.
 
 ### Known limitations
 
+- With `obs`, Windows must be drawing the desktop: a run fails while the desktop belongs to a disconnected Remote Desktop session.
 - With `obs`, Edge opens in full screen and must not be minimized during the recording. The video shows the whole page, including empty space beside a picture such as the camera's.
 - Playwright records video only as WebM (VP8), with 25 frames per second, a target of 1 Mbit/s, and no sound. These values cannot be changed.
 - Playwright records video only of the whole visible page, not of a single element.

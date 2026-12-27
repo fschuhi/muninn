@@ -11,6 +11,7 @@
 
 ### 
 
+- **2026-12-27:** OBS records on the T590 with the lid closed and nobody connected.
 - **2026-12-27:** First `kamera` recording on the T590 (the Lenovo's new name).
 - **2026-12-26:** The Lenovo (ThinkPad T590) can be reached from the Mac: it answers `ping`, and Remote Desktop works, also with the lid closed and after a restart. It no longer sleeps, and the battery charge is limited.
 - **2026-12-26:** The Lenovo no longer gets hot: the Dropbox updater was stuck and kept one of its eight logical processors busy all the time. Dropbox is uninstalled.
