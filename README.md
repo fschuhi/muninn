@@ -17,7 +17,7 @@ The prototype works on Windows 11, in the Parallels VM and on the T590 (a Lenovo
 ```mermaid
 flowchart LR
     CLI["command line<br/>python -m muninn run &lt;job&gt;"] --> RUN
-    TS["Windows Task Scheduler<br/>(later)"] -.-> CLI
+    TS["Windows Task Scheduler"] --> CLI
     API["FastAPI<br/>(later)"] -.-> RUN
     JOBS[("jobs.toml")] --> RUN
     ENV[(".env<br/>logins")] --> RUN
@@ -138,6 +138,18 @@ These settings are made once, on the T590:
 6. **Settings -> Windows Update -> Advanced options -> Active hours:** Manually, from 17:00 to 11:00. If the pause (see below) runs out unnoticed, a restart after an update should then only happen between 11:00 and 17:00.
 
 Never create a port forwarding (Portfreigabe) in the FRITZ!Box for VNC or Remote Desktop.
+
+### Schedule on the T590
+
+The Windows Task Scheduler starts `kamera` every 30 minutes, at :00 and :30. The task is called `kamera`, like the job, and is in the folder `muninn` of the Task Scheduler Library. Do not call a task `muninn <job>`: OBS finds the Edge window by this title. Settings of the task:
+
+- **General:** Run only when user is logged on. The T590 may be locked.
+- **Triggers:** One time, at a full or half hour; repeat every 30 minutes, indefinitely.
+- **Actions:** Start a program.
+    - Program: `C:\Users\fschu\Projects\muninn\.venv-win\Scripts\python.exe`
+    - Arguments: `-m muninn run kamera`
+    - Start in: `C:\Users\fschu\Projects\muninn`
+- **Settings:** stop the task if it runs longer than 5 minutes; do not start a new instance if it is already running.
 
 ### Monthly maintenance of the T590
 

@@ -14,7 +14,8 @@
 
 ## Prioritized TODOs
 
-- **The schedule:** muninn starts by itself. First decide where the times are described, see "Schedule" below.
+- **Check the first night of the schedule:** is there a video and a screenshot in `output/kamera/` for every half hour since 2026-12-29, 11:00, and does the picture move in the late ones, too?
+- ~~**The schedule.**~~ Done: the Windows Task Scheduler starts `kamera` every 30 minutes. See `README.md`, "Schedule on the T590".
 - **Maintenance of the T590 before 2027-02-01:** the pause of the Windows updates ends then. See `README.md`, "Monthly maintenance of the T590".
 - ~~**Test the HDMI dummy plug.**~~ Done: with the lid closed, VNC shows the desktop and `kamera` records.
 - ~~**Test OBS on the T590 without anyone watching.**~~ Done: it records with the lid closed and nobody connected, as long as the last visit was with VNC and not with Remote Desktop.
@@ -74,8 +75,8 @@ Open questions:
 
 ### Schedule
 
-- Windows Task Scheduler: one task per job? Where are the times described: there or in `jobs.toml`? _Needs investigation_
-- Does OBS need a logged-in user, or does "Run whether user is logged on or not" work? _Needs investigation_
+- ~~Windows Task Scheduler: one task per job? Where are the times described?~~ Done: one task per job, with the times in the Task Scheduler.
+- ~~Does OBS need a logged-in user?~~ Yes, but the T590 may be locked.
 - What happens when two runs overlap or a run is missed, and how do I see whether a run worked? _Needs investigation_
 
 ### Later
