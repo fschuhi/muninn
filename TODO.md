@@ -14,8 +14,9 @@
 
 ## Prioritized TODOs
 
-- **Test the HDMI dummy plug:** it pretends to be a monitor. With the plug in and the lid closed, does VNC show a picture, and does `kamera` record?
-- **Start after a restart:** the T590 signs itself in and starts OBS, e.g. after a Windows update in the night. _Needs investigation_
+- **The schedule:** muninn starts by itself. First decide where the times are described, see "Schedule" below.
+- **Maintenance of the T590 before 2027-02-01:** the pause of the Windows updates ends then. See `README.md`, "Monthly maintenance of the T590".
+- ~~**Test the HDMI dummy plug.**~~ Done: with the lid closed, VNC shows the desktop and `kamera` records.
 - ~~**Test OBS on the T590 without anyone watching.**~~ Done: it records with the lid closed and nobody connected, as long as the last visit was with VNC and not with Remote Desktop.
 - ~~**Prepare the T590 for muninn.**~~ Done: how to do it is in `README.md`, "Setting up a new machine".
 - ~~**First recording on the T590.**~~ Done: `kamera`, while connected with Remote Desktop.
@@ -51,19 +52,21 @@ One step at a time, each explained before it is done:
 3. Setup:
     - ~~Lid close does nothing; sleep never; battery charge limit in Lenovo Vantage.~~ Done: charging starts below 40% and stops at 45%.
     - ~~Git Bash, GNU Make and Python; clone the repo; `make setup`; `.env`; OBS.~~ Done: the repo is in `C:\Users\fschu\Projects\muninn`.
-    - Windows Update active hours.
+    - ~~Windows Update.~~ Done: updates are paused, active hours are set. See `README.md`, "Monthly maintenance of the T590".
 4. ~~The first recording on the T590.~~ Done.
 5. Before it moves into the network cabinet:
     - Have the battery replaced or removed: it has 1988 charge cycles. The model is a ThinkPad T590, product number `20N4CTO1WW`.
     - Cable or Wi-Fi? With a cable, the T590 gets another address. Then let the FRITZ!Box always assign the same one.
-    - The HDMI dummy plug, so that VNC works with the lid closed.
+    - ~~The HDMI dummy plug, so that VNC works with the lid closed.~~ Done.
+    - Let it record for many hours without anyone there.
 
 Open questions:
 
 - ~~Does OBS get a picture while the lid is closed?~~ Yes.
-- Does a recording still work after hours without anyone there? Windows may switch off or lock the screen by then. _Needs investigation_
+- Does a recording still work after hours without anyone there? Windows may switch off the screen by then. _Needs investigation_
 - ~~Does OBS still get a picture after Remote Desktop disconnects?~~ No. That is why VNC is the normal way.
-- Locked screen: in the VM, a running recording goes on while Windows is locked. Does a recording also start while it is locked, and how does the T590 behave? _Needs investigation_
+- ~~Does a recording also start while the T590 is locked?~~ Yes.
+- Only if restarts become a nuisance: let the T590 sign itself in after a restart, lock itself right away, and start OBS.
 - ~~How do later updates of the code get to the T590, and how does `.env` get there?~~ Done: `git pull` in its own clone; `.env` by hand, through the clipboard.
 - Dropbox is uninstalled, because its updater kept the processor busy and the T590 hot. After installing it again: does the updater stay quiet?
 - NAS: how does the T590 access it, and does a run save there directly or copy its files there afterwards? _Needs investigation_

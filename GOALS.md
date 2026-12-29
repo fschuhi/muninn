@@ -8,9 +8,9 @@
 
 ## 📍 Current Session Pointer
 
-**Where we are:** `python -m muninn run kamera` works on Windows, in the Parallels VM, and records with OBS: it opens the camera in Edge in full screen, lets OBS record this window, and writes one video (`.mp4`) and one screenshot to `output/kamera/`. The tests for `jobs.py` are all green. The same recording works on the T590, the Lenovo laptop meant for the network cabinet, also with its lid closed and nobody connected. From the Mac, I look in with VNC.
+**Where we are:** `python -m muninn run kamera` works on Windows, in the Parallels VM, and records with OBS: it opens the camera in Edge in full screen, lets OBS record this window, and writes one video (`.mp4`) and one screenshot to `output/kamera/`. The tests for `jobs.py` are all green. The same recording works on the T590, the Lenovo laptop meant for the network cabinet, also while it is locked, with its lid closed and nobody connected. From the Mac, I look in with VNC.
 
-**What's next:** Test the HDMI dummy plug, then let the T590 sign itself in and start OBS after a restart. After that comes the schedule. I am new to remote access and networking, so this goes in small steps, and understanding it is part of the goal. The steps and questions are in `TODO.md`, "T590".
+**What's next:** The schedule: muninn starts by itself on the T590. I am new to remote access and networking, so this goes in small steps, and understanding it is part of the goal. The questions are in `TODO.md`, "Schedule". What is left before the T590 moves into the cabinet is in `TODO.md`, "T590".
 
 ---
 

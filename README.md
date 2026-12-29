@@ -96,6 +96,7 @@ muninn controls OBS, but these settings are made once by hand, on every machine:
 3. **Sources -> + -> Window Capture:** keep the name `Window Capture`, muninn looks for it. Select any Edge window; muninn selects the right one in every run. Tick Capture Audio, untick Capture Cursor.
 4. **Edit -> Transform -> Fit to Screen,** with the source selected and an Edge window in full screen.
 5. **Audio Mixer:** mute Desktop Audio and Mic/Aux. Otherwise the sound of the website is recorded twice, and the microphone as well.
+6. **Preview:** when everything is set up, right-click the preview and untick Enable Preview. OBS then has less to do and still records.
 
 The recording folder in OBS does not matter: muninn moves the finished video to `output/<job>/`.
 
@@ -103,8 +104,10 @@ The recording folder in OBS does not matter: muninn moves the finished video to 
 
 The address of the T590 in the home network is `192.168.178.116`. There are two ways to use it from the Mac:
 
-- **VNC (the normal way)** shows a copy of the T590's own screen. The desktop stays where it is, so OBS goes on recording during and after a visit. The lid must be slightly open: with a closed lid, the picture is black.
-- **Remote Desktop (only for emergencies)** moves the desktop to the Mac. After disconnecting, the T590 is locked and OBS gets no picture until someone signs in at the T590 itself.
+- **VNC (the normal way)** shows a copy of the T590's own screen. The desktop stays where it is, so OBS goes on recording during and after a visit. With the lid closed, this needs the HDMI dummy plug, which pretends to be a monitor; without it, the picture is black.
+- **Remote Desktop (only for emergencies)** moves the desktop to the Mac. After disconnecting, OBS gets no picture until someone signs in at the T590 itself.
+
+The T590 can stay locked with its lid closed: muninn still records. It must be signed in, with OBS running.
 
 For VNC, run this in the Mac terminal. It opens Screen Sharing, which is part of macOS:
 
@@ -132,7 +135,18 @@ These settings are made once, on the T590:
 4. **VNC:** run `winget install --id GlavSoft.TightVNC -e -i`. Choose Typical, keep the service and the firewall exception, and set a password for Remote Access. VNC uses only its first 8 characters.
 5. **Settings -> System -> Remote Desktop:** On. Windows opens the firewall for it.
 
+6. **Settings -> Windows Update -> Advanced options -> Active hours:** Manually, from 17:00 to 11:00. If the pause (see below) runs out unnoticed, a restart after an update should then only happen between 11:00 and 17:00.
+
 Never create a port forwarding (Portfreigabe) in the FRITZ!Box for VNC or Remote Desktop.
+
+### Monthly maintenance of the T590
+
+Windows updates are paused, because after a restart nothing is recorded until someone signs in. The pause lasts at most 5 weeks. Before it ends, through VNC:
+
+1. **Settings -> Windows Update:** resume the updates, install them, restart.
+2. Sign in and start OBS.
+3. Pause the updates again, until the last date offered.
+4. Lock the T590.
 
 ### Known limitations
 
