@@ -39,6 +39,7 @@ src/muninn/run.py
 
 ### --- Tests ---
 tests/test_jobs.py
+tests/test_main.py
 
 ### --- DevOps tools ---
 #tools/concat_files.py
