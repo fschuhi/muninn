@@ -10,7 +10,7 @@ muninn records websites as video and screenshots. What to record is described in
 
 ## 2 Where it is now
 
-The prototype works on Windows 11, in the Parallels VM and on the T590 (a Lenovo laptop that will run in the network cabinet): `python -m muninn run kamera` opens the camera in Edge, logs in, lets OBS record it, and writes one video and one screenshot. See `GOALS.md` for what comes next.
+The prototype works on Windows 11, in the Parallels VM and on the T590 (a Lenovo laptop that will run in the network cabinet): `python -m muninn run kamera` opens the camera in Edge, logs in, lets OBS record it, and writes one video and one screenshot. On the T590, this happens every 30 minutes. See `GOALS.md` for what comes next.
 
 ## 3 Architecture
 
@@ -25,6 +25,7 @@ flowchart LR
     RUN --> OBS["OBS Studio<br/>records the Edge window"]
     PW --> OUT[("output/&lt;job&gt;/<br/>video, screenshot")]
     OBS --> OUT
+    CLI --> LOG[("output/runs.log")]
 ```
 
 Every way of starting a run calls the same core. The core does not know who started it.
@@ -38,7 +39,7 @@ Every way of starting a run calls the same core. The core does not know who star
 
 | Module in `src/muninn/` | What it does |
 |---|---|
-| `__main__.py` | Reads the command line, loads the job, starts the run, prints errors, sets the exit code |
+| `__main__.py` | Reads the command line, loads the job, starts the run, prints errors, writes the line in `output/runs.log`, sets the exit code |
 | `jobs.py` | Reads `jobs.toml` and returns a checked `Job`, or raises `JobError` |
 | `run.py` | Reads the login, opens the page, has it recorded by OBS or Playwright, saves the files, or raises `RunError` |
 | `obs.py` | Controls OBS: selects the window, waits for its picture, records the video, or raises `ObsError` |
@@ -62,6 +63,7 @@ These are the boundaries the code relies on.
 - **OBS password:** `OBS_WEBSOCKET_PASSWORD` in `.env`, also in single quotes.
 - **Window title:** with `obs`, the Edge window gets the title `muninn <job>`. This is how OBS finds it.
 - **Outputs** go to `output/<job>/` and are not committed (`output/` is gitignored). A run writes one video (`.mp4` with `obs`, `.webm` with `playwright`) and one `.png`, both named after its start in local time: `YYYY-MM-DD_HH-MM-SS`.
+- **`output/runs.log`:** one line per run, for all jobs: start in local time, job, and `done` or `failed: <reason>`. The time may differ by a second from the one in the file names. A missing line means that the run never started or was stopped from outside, e.g. by the Task Scheduler after 5 minutes.
 
 ## 6 Running
 
@@ -162,6 +164,7 @@ Windows updates are paused, because after a restart nothing is recorded until so
 
 ### Known limitations
 
+- With `obs`, only one run at a time: a second one switches OBS to its own window and spoils the first recording.
 - With `obs`, Windows must be drawing the desktop: a run fails while the desktop belongs to a disconnected Remote Desktop session.
 - With `obs`, Edge opens in full screen and must not be minimized during the recording. The video shows the whole page, including empty space beside a picture such as the camera's.
 - Playwright records video only as WebM (VP8), with 25 frames per second, a target of 1 Mbit/s, and no sound. These values cannot be changed.

@@ -11,6 +11,7 @@
 
 ### 
 
+- **2026-12-30:** Every run writes one line to `output/runs.log`.
 - **2026-12-29:** muninn starts by itself: `kamera` every 30 minutes on the T590.
 - **2026-12-28:** The T590 records while locked, with its lid closed.
 - **2026-12-27:** OBS records on the T590 with the lid closed and nobody connected.
